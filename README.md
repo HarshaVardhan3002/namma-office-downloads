@@ -1,6 +1,6 @@
 # Namma Office downloads
 
-Namma Sheet, Namma Write and Namma PDF for Windows, with Kannada typing built in.
+Namma Sheet, Namma Write, Namma Slides and Namma PDF for Windows, with Kannada typing built in. The website is in English and Kannada.
 
 **Download the free trial:** [NammaOffice-Setup.exe](https://github.com/HarshaVardhan3002/namma-office-downloads/releases/latest/download/NammaOffice-Setup.exe) (Windows 10 and 11, 64-bit)
 

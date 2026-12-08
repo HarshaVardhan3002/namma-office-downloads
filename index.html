@@ -3,215 +3,227 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Namma Office</title>
-<meta name="description" content="Namma Sheet, Namma Write and Namma PDF for Windows, with Kannada typing built in. Try it free for 7 days.">
+<title>Namma Office: office programs with Kannada built in</title>
+<meta name="description" content="Namma Sheet, Namma Write, Namma Slides and Namma PDF for Windows, with Kannada typing built in. Try it free for 7 days.">
+<meta name="theme-color" content="#1b1726">
 <link rel="icon" href="assets/namma-office.svg" type="image/svg+xml">
-<style>
-:root {
-  --bg: #f3f3f3; --bg2: #eef1f6; --card: rgba(255,255,255,.78); --card-solid: #fff;
-  --stroke: rgba(0,0,0,.08); --text: #1a1a1a; --text2: #5d5d5d; --accent: #005fb8; --accent-hover: #0067c0;
-  --on-accent: #fff; --sheet: #107c41; --write: #1f63c6; --pdf: #c4262e; --shadow: 0 2px 6px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.06);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1c1c; --bg2: #202634; --card: rgba(255,255,255,.05); --card-solid: #2b2b2b;
-    --stroke: rgba(255,255,255,.08); --text: #fff; --text2: #c5c5c5; --accent: #60cdff; --accent-hover: #74d4ff;
-    --on-accent: #000; --sheet: #4cc38a; --write: #79a8ff; --pdf: #ff7b82; --shadow: 0 2px 6px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.25);
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; color: var(--text); background: var(--bg);
-  background-image: radial-gradient(1200px 600px at 85% -10%, var(--bg2), transparent 70%), radial-gradient(900px 500px at -10% 10%, var(--bg2), transparent 70%);
-  font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--accent); }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--stroke); }
-header .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; color: var(--text); text-decoration: none; }
-.brand img { width: 28px; height: 28px; }
-nav { margin-left: auto; display: flex; gap: 20px; }
-nav a { color: var(--text2); text-decoration: none; font-size: 14px; }
-nav a:hover { color: var(--text); }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 6px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--stroke); color: var(--text); background: var(--card); cursor: pointer; }
-.btn:hover { background: var(--card-solid); }
-.btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: 0 1px 0 rgba(0,0,0,.15) inset, 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
-.btn.primary:hover { background: var(--accent-hover); }
-.btn.big { padding: 13px 26px; font-size: 16px; border-radius: 8px; }
-.hero { padding: 88px 0 56px; text-align: center; }
-.hero .mark { width: 96px; height: 96px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.18)); }
-h1 { font: 600 52px/1.1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; margin: 24px 0 14px; }
-.hero p.lead { font-size: 19px; color: var(--text2); max-width: 640px; margin: 0 auto 30px; }
-.hero .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.hero small { display: block; margin-top: 14px; color: var(--text2); font-size: 13px; }
-section { padding: 56px 0; }
-h2 { font: 600 32px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.01em; margin: 0 0 10px; }
-.sub { color: var(--text2); margin: 0 0 32px; font-size: 16px; max-width: 680px; }
-.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card { background: var(--card); border: 1px solid var(--stroke); border-radius: 12px; padding: 24px; box-shadow: var(--shadow); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-.app { position: relative; overflow: hidden; scroll-margin-top: 80px; }
-.app::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }
-.app img { width: 56px; height: 56px; }
-.app h3 { margin: 14px 0 6px; font-size: 20px; font-weight: 600; }
-.app p { margin: 0 0 14px; color: var(--text2); }
-.app ul { margin: 0; padding-left: 18px; color: var(--text2); }
-.app li { margin: 4px 0; }
-.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
-.kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 1px solid var(--stroke); border-bottom-width: 2px; border-radius: 5px; background: var(--card-solid); font: 600 13px/1.4 "Cascadia Mono", Consolas, monospace; text-align: center; }
-.demo { font-size: 17px; }
-.demo .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--stroke); }
-.demo .row:last-child { border: 0; }
-.demo .kn { font-family: "Nirmala UI", "Noto Sans Kannada", "Tunga", sans-serif; font-size: 22px; margin-left: auto; }
-.checks { list-style: none; padding: 0; margin: 0; }
-.checks li { padding: 7px 0 7px 30px; position: relative; }
-.checks li::before { content: ""; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E"); }
-.checks li::after { content: ""; position: absolute; left: 6px; top: 13px; width: 4px; height: 8px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.price { text-align: center; padding: 40px 32px; }
-.price .amount { font: 600 56px/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; margin: 8px 0; }
-.price .per { color: var(--text2); margin-bottom: 24px; }
-.price .checks { display: inline-block; text-align: left; margin-bottom: 28px; }
-.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.step { counter-increment: s; }
-.step::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; margin-bottom: 12px; }
-.step h3 { margin: 0 0 6px; font-size: 17px; }
-.step p { margin: 0; color: var(--text2); }
-details { border-bottom: 1px solid var(--stroke); padding: 14px 0; }
-details summary { cursor: pointer; font-weight: 600; list-style: none; }
-details summary::after { content: "+"; float: right; color: var(--text2); font-weight: 400; }
-details[open] summary::after { content: "–"; }
-details p { color: var(--text2); margin: 10px 0 0; }
-footer { border-top: 1px solid var(--stroke); padding: 32px 0 48px; color: var(--text2); font-size: 13px; }
-footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
-@media (max-width: 860px) {
-  .apps, .steps, .split { grid-template-columns: 1fr; }
-  nav { display: none; }
-  h1 { font-size: 38px; }
-  .hero { padding-top: 56px; }
-  .wrap { padding: 0 16px; }
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,300..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="#"><img src="assets/namma-office.svg" alt="">Namma Office</a>
-    <nav><a href="#apps">Programs</a><a href="#kannada">Kannada</a><a href="#price">Price</a><a href="#contact">Contact</a></nav>
-    <a class="btn primary" href="https://github.com/HarshaVardhan3002/namma-office-downloads/releases/latest/download/NammaOffice-Setup.exe">Download</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#main"><img src="assets/namma-office.svg" alt="" width="30" height="30"><span>Namma Office</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#programs" data-t="nav.programs">Programs</a>
+      <a href="#kannada" data-t="nav.kannada">Kannada typing</a>
+      <a href="#price" data-t="nav.price">Price</a>
+      <a href="#buy" data-t="nav.buy">How to buy</a>
+      <a href="#faq" data-t="nav.faq">Questions</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / ಭಾಷೆ">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+    </div>
+    <a class="btn primary small dl" href="https://github.com/HarshaVardhan3002/namma-office-downloads/releases/latest/download/NammaOffice-Setup.exe" data-t="nav.download">Download</a>
   </div>
 </header>
 
-<main>
-  <div class="hero wrap">
-    <img class="mark" src="assets/namma-office.svg" alt="Namma Office">
-    <h1>Your office programs,<br>with Kannada built in.</h1>
-    <p class="lead">Namma Sheet for spreadsheets, Namma Write for documents and Namma PDF for PDF files. Fast on old computers, works without the internet, and types Kannada the Baraha way.</p>
-    <div class="actions">
-      <a class="btn primary big" href="https://github.com/HarshaVardhan3002/namma-office-downloads/releases/latest/download/NammaOffice-Setup.exe">Download free trial</a>
-      <a class="btn big" href="#price">See the price</a>
-    </div>
-    <small>For Windows 10 and Windows 11 (64-bit). 7 days free, no card needed.</small>
-  </div>
+<main id="main">
 
-  <section id="apps">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="rise" style="--i:0" data-t="hero.title">Office work in <span class="hl" lang="kn">ಕನ್ನಡ</span> and English.</h1>
+        <p class="lead rise" style="--i:1" data-t="hero.lead">Four programs for Windows that open the files you already have: spreadsheets, letters, slides and PDFs. Press F11 and type Kannada the Baraha way.</p>
+        <div class="actions rise" style="--i:2">
+          <a class="btn primary big" href="https://github.com/HarshaVardhan3002/namma-office-downloads/releases/latest/download/NammaOffice-Setup.exe">
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v9m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-t="hero.cta">Download free trial</span>
+          </a>
+          <a class="btn ghost big" href="#buy" data-t="hero.buy">How to buy</a>
+        </div>
+        <p class="fine rise" style="--i:3" data-t="hero.fine">Windows 10 and 11, 64-bit. 7 days free, no card needed.</p>
+      </div>
+
+      <div class="stage rise" style="--i:2" id="stage">
+        <div class="stage-top">
+          <kbd class="cap f11">F11</kbd>
+          <span data-t="stage.label">Type in English letters, see Kannada</span>
+        </div>
+        <div class="keys" id="keys" aria-hidden="true"></div>
+        <output class="kn-out" id="out" lang="kn" for="try">ನಮ್ಮ</output>
+        <p class="gloss" id="gloss" aria-hidden="true">&nbsp;</p>
+        <label class="try">
+          <span class="sr" data-t="stage.try">Try it yourself: type in English letters</span>
+          <input id="try" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="Try it: type namaskaara" data-tp="stage.placeholder">
+        </label>
+        <p class="stage-note" data-t="stage.note">This is how F11 typing works in every Namma Office program.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="programs">
     <div class="wrap">
-      <h2>Three programs, one setup</h2>
-      <p class="sub">One download installs all three, plus the Namma Office home window that opens your files and keeps everything up to date.</p>
+      <div class="head rv">
+        <h2 data-t="apps.title">Four programs, one setup</h2>
+        <p class="sub" data-t="apps.sub">One download installs all four, plus the Namma Office home window.</p>
+      </div>
       <div class="apps">
-        <article class="card app" id="sheet" style="--c: var(--sheet)">
-          <img src="assets/namma-sheet.svg" alt="">
+        <article class="app rv" style="--c:#107c41; --d:0">
+          <img src="assets/namma-sheet.svg" alt="" width="56" height="56">
           <h3>Namma Sheet</h3>
-          <p>Spreadsheets for accounts, stock lists and reports.</p>
-          <ul><li>Opens and saves .xlsx, .xls, .ods and .csv</li><li>Formulas, charts, filters and sorting</li><li>Smooth with large sheets</li></ul>
+          <p data-t="apps.sheet">Accounts, stock lists and reports, with formulas, charts, filters and sorting.</p>
+          <div class="opens"><span data-t="apps.opens">Opens</span><ul><li>.xlsx</li><li>.xls</li><li>.ods</li><li>.csv</li></ul></div>
         </article>
-        <article class="card app" id="write" style="--c: var(--write)">
-          <img src="assets/namma-write.svg" alt="">
+        <article class="app rv" style="--c:#1f63c6; --d:1">
+          <img src="assets/namma-write.svg" alt="" width="56" height="56">
           <h3>Namma Write</h3>
-          <p>Letters, notices and reports in Kannada and English.</p>
-          <ul><li>Opens and saves .docx, .odt and .rtf</li><li>Tables, pictures, headers and page numbers</li><li>Prints and saves as PDF</li></ul>
+          <p data-t="apps.write">Letters, notices and reports in Kannada and English, with tables, pictures and page numbers.</p>
+          <div class="opens"><span data-t="apps.opens">Opens</span><ul><li>.docx</li><li>.odt</li><li>.rtf</li></ul></div>
         </article>
-        <article class="card app" id="pdf" style="--c: var(--pdf)">
-          <img src="assets/namma-pdf.svg" alt="">
+        <article class="app rv" style="--c:#d95f16; --d:2">
+          <span class="tag" data-t="apps.new">New</span>
+          <img src="assets/namma-slides.svg" alt="" width="56" height="56">
+          <h3>Namma Slides</h3>
+          <p data-t="apps.slides">Presentations for meetings and trainings, with themes and a full-screen slide show.</p>
+          <div class="opens"><span data-t="apps.opens">Opens</span><ul><li>.pptx</li><li>.ppsx</li><li>.potx</li></ul></div>
+        </article>
+        <article class="app rv" style="--c:#c4262e; --d:3">
+          <img src="assets/namma-pdf.svg" alt="" width="56" height="56">
           <h3>Namma PDF</h3>
-          <p>Read, fill, sign and fix PDF files.</p>
-          <ul><li>Fill forms and add signatures</li><li>Merge, split and rotate pages</li><li>Finds text in scanned pages</li></ul>
+          <p data-t="apps.pdf">Read, fill and sign PDF files. Merge, split and rotate pages, and find text in scanned pages.</p>
+          <div class="opens"><span data-t="apps.opens">Opens</span><ul><li>.pdf</li></ul></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="kannada">
+  <section class="band mist" id="home">
     <div class="wrap split">
-      <div>
-        <h2>Type Kannada the way you already do</h2>
-        <p class="sub">Press <span class="kbd">F11</span> to switch between English and Kannada in any Namma Office program. Type in English letters and see Kannada, the Baraha way.</p>
+      <div class="rv">
+        <h2 data-t="home.title">One home for all your files</h2>
+        <p class="sub" data-t="home.sub">The Namma Office window starts any program and shows the files you opened last.</p>
         <ul class="checks">
-          <li>Baraha-style phonetic typing, with the old and new key rules</li>
-          <li>Nudi and Inscript keyboards too</li>
-          <li>Change any key in the keyboard settings</li>
-          <li>Turns text from old Baraha and Nudi fonts into proper Unicode Kannada</li>
-          <li>Kannada fonts included, nothing else to install</li>
+          <li data-t="home.1">Your recent files, newest first, with the time you opened them</li>
+          <li data-t="home.2">Drop a file on the window to open it in the right program</li>
+          <li data-t="home.3">Every program opens full screen</li>
+          <li data-t="home.4">Updates install themselves when you close a program</li>
         </ul>
       </div>
-      <div class="card demo" aria-label="Typing examples">
-        <div class="row"><span class="kbd">namma</span><span class="kn">ನಮ್ಮ</span></div>
-        <div class="row"><span class="kbd">kannaDa</span><span class="kn">ಕನ್ನಡ</span></div>
-        <div class="row"><span class="kbd">beMgaLUru</span><span class="kn">ಬೆಂಗಳೂರು</span></div>
-        <div class="row"><span class="kbd">dhanyavaada</span><span class="kn">ಧನ್ಯವಾದ</span></div>
-      </div>
+      <figure class="window rv" role="img" aria-label="The Namma Office home window" data-ta="home.figure">
+        <div class="win-bar"><span class="win-title"><img src="assets/namma-office.svg" alt="" width="14" height="14">Namma Office</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+        <div class="win-body">
+          <div class="win-head"><span class="win-brand">Namma Office</span><span class="win-open">Open…</span></div>
+          <p class="win-greet">Good morning</p>
+          <div class="win-tiles">
+            <div class="win-tile" style="--n:0"><img src="assets/namma-sheet-small.svg" alt="" width="26" height="26">Namma Sheet</div>
+            <div class="win-tile" style="--n:1"><img src="assets/namma-write-small.svg" alt="" width="26" height="26">Namma Write</div>
+            <div class="win-tile" style="--n:2"><img src="assets/namma-slides-small.svg" alt="" width="26" height="26">Namma Slides</div>
+            <div class="win-tile" style="--n:3"><img src="assets/namma-pdf-small.svg" alt="" width="26" height="26">Namma PDF</div>
+          </div>
+          <p class="win-label">Recent</p>
+          <div class="win-recent">
+            <div class="win-row" style="--n:0"><img src="assets/namma-sheet-small.svg" alt="" width="18" height="18"><b>Members list 2026.xlsx</b><span>Today, 10:42</span></div>
+            <div class="win-row" style="--n:1"><img src="assets/namma-write-small.svg" alt="" width="18" height="18"><b>Loan notice.docx</b><span>Today, 09:15</span></div>
+            <div class="win-row" style="--n:2"><img src="assets/namma-slides-small.svg" alt="" width="18" height="18"><b>Annual meeting.pptx</b><span>Yesterday, 17:30</span></div>
+            <div class="win-row" style="--n:3"><img src="assets/namma-pdf-small.svg" alt="" width="18" height="18"><b>Audit report.pdf</b><span>Monday</span></div>
+          </div>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <section id="price">
-    <div class="wrap">
-      <div class="card price">
-        <h2>One price. Yours for life.</h2>
-        <div class="amount">₹10,000</div>
-        <div class="per">per computer, paid once</div>
+  <section class="band" id="kannada">
+    <div class="wrap split flip">
+      <div class="rv">
+        <h2 data-t="kn.title">Kannada, the way you already type it</h2>
+        <p class="sub" data-t="kn.sub">Press F11 in any program to switch between English and Kannada.</p>
         <ul class="checks">
-          <li>Namma Sheet, Namma Write and Namma PDF</li>
-          <li>All updates and bug fixes, for life</li>
-          <li>Help by email when you need it</li>
-          <li>No yearly fees, no account, no internet needed to work</li>
+          <li data-t="kn.1">Baraha-style phonetic typing, with the old and new key rules</li>
+          <li data-t="kn.2">Nudi and Inscript keyboards too</li>
+          <li data-t="kn.3">Already use Baraha or Nudi? They type straight into our programs</li>
+          <li data-t="kn.4">Works with documents in old BRH and Nudi fonts, and turns them into Unicode when you want</li>
+          <li data-t="kn.5">Kannada fonts included, nothing else to install</li>
+          <li data-t="kn.6">Change any key in the keyboard settings</li>
         </ul>
-        <div><a class="btn primary big" href="#contact">Buy a licence</a></div>
+      </div>
+      <div class="f11-art rv" aria-hidden="true">
+        <div class="bigcap"><span class="cap-fn">F11</span><span class="cap-swap"><span>EN</span><span lang="kn">ಕ</span></span></div>
+        <div class="pairs">
+          <span><kbd class="cap">kannaDa</kbd><b lang="kn">ಕನ್ನಡ</b></span>
+          <span><kbd class="cap">beMgaLUru</kbd><b lang="kn">ಬೆಂಗಳೂರು</b></span>
+          <span><kbd class="cap">dhanyavaada</kbd><b lang="kn">ಧನ್ಯವಾದ</b></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap">
-      <h2>How to buy</h2>
-      <p class="sub">It takes three short steps. We answer every email ourselves.</p>
-      <div class="steps">
-        <div class="card step"><h3>Install the free trial</h3><p>Download it above and use it for 7 days. Everything works.</p></div>
-        <div class="card step"><h3>Send us the form</h3><p>In any Namma Office program, open the menu and choose <b>Buy the full version</b>. Your email opens with your computer's Machine ID filled in. Press Send.</p></div>
-        <div class="card step"><h3>Get your key</h3><p>We send payment details and then your licence key. Paste it in <b>Enter licence key</b> and you are done.</p></div>
+  <section class="band ink" id="price">
+    <div class="wrap split">
+      <div class="rv">
+        <h2 data-t="price.title">One price. Yours for life.</h2>
+        <p class="sub" data-t="price.sub">No yearly fee, no account, and no internet needed to work.</p>
+        <p class="note" data-t="price.note">Every program works fully for 7 days before you buy.</p>
+        <a class="btn haldi big" href="#buy" data-t="price.cta">Buy a licence</a>
       </div>
-      <p style="margin-top:24px">Questions first? Write to <a href="mailto:nammaoffice.ka@gmail.com?subject=Question%20about%20Namma%20Office">nammaoffice.ka@gmail.com</a>.</p>
+      <div class="receipt-wrap rv">
+        <div class="receipt" id="receipt">
+          <div class="r-head"><img src="assets/namma-office.svg" alt="" width="34" height="34"><div><b data-t="price.r.title">Namma Office licence</b><span data-t="price.r.per">For 1 computer</span></div></div>
+          <div class="r-line" style="--n:0"><span data-t="price.r.1">Namma Sheet, Write, Slides and PDF</span><i></i><em data-t="price.r.inc">Included</em></div>
+          <div class="r-line" style="--n:1"><span data-t="price.r.2">All updates and fixes, for life</span><i></i><em data-t="price.r.inc">Included</em></div>
+          <div class="r-line" style="--n:2"><span data-t="price.r.3">Help by email</span><i></i><em data-t="price.r.inc">Included</em></div>
+          <div class="r-line" style="--n:3"><span data-t="price.r.4">Yearly fee</span><i></i><em>₹0</em></div>
+          <div class="r-total" style="--n:4"><span data-t="price.r.once">Paid once</span><strong>₹10,000</strong></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="faq">
+  <section class="band" id="buy">
     <div class="wrap">
-      <h2>Questions</h2>
-      <details><summary>Windows says "Windows protected your PC". Is it safe?</summary><p>Yes. Windows shows this for new programs it has not seen many times yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
-      <details><summary>What happens after the 7 days?</summary><p>The programs ask for a licence key. Your files stay on your computer and you can open them in any other program.</p></details>
-      <details><summary>Does it run on an old computer?</summary><p>Yes. Namma Office is made to start fast and stay smooth on older computers with Windows 10 or 11 (64-bit) and 4 GB of memory.</p></details>
-      <details><summary>How do updates work?</summary><p>Namma Office checks for a new version every few hours, downloads it quietly and installs it when you close the program. You can turn this off in the Updates window.</p></details>
-      <details><summary>Something is not working. What do I do?</summary><p>Choose <b>Report a problem</b> in the menu. It saves a report file to your Desktop and opens an email to us. Attach the file and press Send. The report never contains the text of your documents.</p></details>
-      <details><summary>I bought a new computer.</summary><p>Write to us with the new Machine ID and we will move your licence.</p></details>
+      <div class="head rv">
+        <h2 data-t="buy.title">How to buy</h2>
+        <p class="sub" data-t="buy.sub">Three short steps. We answer every email ourselves.</p>
+      </div>
+      <ol class="steps">
+        <li class="step rv" style="--d:0"><h3 data-t="buy.1.t">Install the free trial</h3><p data-t="buy.1">Download it and use it for 7 days. Everything works.</p></li>
+        <li class="step rv" style="--d:1"><h3 data-t="buy.2.t">Send us the form</h3><p data-t="buy.2">In any Namma Office program, open the menu and choose <b>Buy the full version</b>. Your email opens with your computer's Machine ID filled in. Press Send.</p></li>
+        <li class="step rv" style="--d:2"><h3 data-t="buy.3.t">Get your key</h3><p data-t="buy.3">We send payment details and then your licence key. Paste it in <b>Enter licence key</b> and you are done.</p></li>
+      </ol>
+      <p class="ask rv" data-t="buy.ask">Questions first? Write to <a href="mailto:nammaoffice.ka@gmail.com?subject=Question%20about%20Namma%20Office">nammaoffice.ka@gmail.com</a>.</p>
     </div>
   </section>
+
+  <section class="band mist" id="faq">
+    <div class="wrap narrow">
+      <h2 class="rv" data-t="faq.title">Questions</h2>
+      <div class="faq rv">
+        <details><summary data-t="faq.1.q">Windows says "Windows protected your PC". Is it safe?</summary><p data-t="faq.1.a">Yes. Windows shows this for new programs it has not seen many times yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+        <details><summary data-t="faq.2.q">What happens after the 7 days?</summary><p data-t="faq.2.a">The programs ask for a licence key. Your files stay on your computer and you can open them in any other program.</p></details>
+        <details><summary data-t="faq.3.q">Does it run on an old computer?</summary><p data-t="faq.3.a">Yes. Namma Office is made to start fast and stay smooth on older computers with Windows 10 or 11 (64-bit) and 4 GB of memory.</p></details>
+        <details><summary data-t="faq.4.q">How do updates work?</summary><p data-t="faq.4.a">Namma Office checks for a new version every few hours, downloads it quietly and installs it when you close the program. You can turn this off in the Updates window.</p></details>
+        <details><summary data-t="faq.5.q">Something is not working. What do I do?</summary><p data-t="faq.5.a">Choose <b>Report a problem</b> in the menu. It saves a report file to your Desktop and opens an email to us. Attach the file and press Send. The report never contains the text of your documents.</p></details>
+        <details><summary data-t="faq.6.q">I bought a new computer.</summary><p data-t="faq.6.a">Write to us with the new Machine ID and we will move your licence.</p></details>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Namma Office</span>
-    <span><a href="TERMS.txt">Licence terms</a> · Built on open source software; see the THIRD_PARTY folder in the installed program.</span>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span class="made"><i aria-hidden="true"></i><span data-t="foot.made">Made in Karnataka</span></span>
+    <span>© 2026 Namma Office · <a href="TERMS.txt" data-t="foot.terms">Licence terms</a></span>
+    <span class="oss" data-t="foot.oss">Built on open source software; see the THIRD_PARTY folder in the installed program.</span>
   </div>
 </footer>
+
+<script src="site.js"></script>
 </body>
 </html>
