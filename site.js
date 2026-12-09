@@ -84,7 +84,14 @@
     "foot.made": "ಕರ್ನಾಟಕದಲ್ಲಿ ತಯಾರಿಸಲಾಗಿದೆ",
     "foot.terms": "ಲೈಸೆನ್ಸ್ ನಿಯಮಗಳು (ಇಂಗ್ಲಿಷ್)",
     "foot.oss": "ಮುಕ್ತ ತಂತ್ರಾಂಶದ ಮೇಲೆ ನಿರ್ಮಿಸಲಾಗಿದೆ; ಇನ್‌ಸ್ಟಾಲ್ ಆದ ತಂತ್ರಾಂಶದ THIRD_PARTY ಫೋಲ್ಡರ್ ನೋಡಿ.",
+    "nav.keyboard": "ನಮ್ಮ ಕೀಬೋರ್ಡ್",
+    "kbp.free": "ಉಚಿತ",
+    "kbp.title": "ಬೇರೆ ಎಲ್ಲಾ ತಂತ್ರಾಂಶಗಳಲ್ಲೂ ಕನ್ನಡ: ನಮ್ಮ ಕೀಬೋರ್ಡ್",
+    "kbp.sub": "Word, Excel, ನಿಮ್ಮ ಬ್ರೌಸರ್ ಮತ್ತು ಇತರ ಎಲ್ಲಾ ವಿಂಡೋಸ್ ತಂತ್ರಾಂಶಗಳಿಗೂ ಇದೇ ಬರಹ ಮತ್ತು ನುಡಿ ಟೈಪಿಂಗ್. ಯೂನಿಕೋಡ್ ಅಥವಾ ಹಳೆಯ BRH, ನುಡಿ ಫಾಂಟ್‌ಗಳು. ವಿಂಡೋಸ್ 7 ರಿಂದ 11. ಎಲ್ಲರಿಗೂ ಉಚಿತ.",
+    "kbp.cta": "ನಮ್ಮ ಕೀಬೋರ್ಡ್ ಪಡೆಯಿರಿ",
   };
+  // A page's own text (keyboard.html sets it before this script runs).
+  Object.assign(KN, window.NAMMA_KN || {});
 
   const html = document.documentElement;
   const metaDesc = $('meta[name="description"]');
@@ -155,68 +162,71 @@
     }
     return open ? out + VIRAMA : out;
   }
+  window.NammaKannada = { toKannada };
 
   const keys = $("#keys"), out = $("#out"), gloss = $("#gloss"), input = $("#try"), stage = $("#stage");
+  if (stage) {
 
-  function show(latin, pressed) {
-    keys.replaceChildren(...[...latin].map((ch, n) => {
-      const k = document.createElement("kbd");
-      k.className = "cap" + (pressed && n === latin.length - 1 ? " down" : "");
-      k.textContent = ch === " " ? "␣" : ch;
-      return k;
-    }));
-    const kn = toKannada(latin);
-    out.textContent = kn;
-    const len = [...kn].length;
-    out.style.setProperty("--fs", len > 14 ? "54px" : len > 9 ? "76px" : len > 6 ? "100px" : "124px");
-  }
-
-  const WORDS = [
-    ["namma", "our"], ["kannaDa", "Kannada"], ["patra", "letter"], ["lekka", "accounts"],
-    ["sahakaara", "co-operative"], ["beMgaLUru", "Bengaluru"], ["dhanyavaada", "thank you"],
-  ];
-  let demo = !reduce, visible = true, timer = 0, w = 0, n = 0, phase = "type";
-
-  function tick() {
-    clearTimeout(timer);
-    if (!demo) return;
-    if (!visible || document.hidden) { timer = setTimeout(tick, 600); return; }
-    const [word, meaning] = WORDS[w];
-    if (phase === "type") {
-      n++;
-      show(word.slice(0, n), true);
-      gloss.textContent = n === word.length ? "= " + meaning : " ";
-      if (n === word.length) { phase = "hold"; timer = setTimeout(tick, 1700); }
-      else timer = setTimeout(tick, 150 + Math.random() * 70);
-    } else if (phase === "hold") {
-      phase = "erase"; tick();
-    } else {
-      n--;
-      show(word.slice(0, n), false);
-      gloss.textContent = " ";
-      if (n === 0) { phase = "type"; w = (w + 1) % WORDS.length; timer = setTimeout(tick, 380); }
-      else timer = setTimeout(tick, 45);
+    function show(latin, pressed) {
+      keys.replaceChildren(...[...latin].map((ch, n) => {
+        const k = document.createElement("kbd");
+        k.className = "cap" + (pressed && n === latin.length - 1 ? " down" : "");
+        k.textContent = ch === " " ? "␣" : ch;
+        return k;
+      }));
+      const kn = toKannada(latin);
+      out.textContent = kn;
+      const len = [...kn].length;
+      out.style.setProperty("--fs", len > 14 ? "54px" : len > 9 ? "76px" : len > 6 ? "100px" : "124px");
     }
-  }
 
-  if (reduce) { show("namma", false); gloss.textContent = "= our"; }
-  else { show("", false); timer = setTimeout(tick, 1100); }
+    const WORDS = [
+      ["namma", "our"], ["kannaDa", "Kannada"], ["patra", "letter"], ["lekka", "accounts"],
+      ["sahakaara", "co-operative"], ["beMgaLUru", "Bengaluru"], ["dhanyavaada", "thank you"],
+    ];
+    let demo = !reduce, visible = true, timer = 0, w = 0, n = 0, phase = "type";
 
-  input.addEventListener("input", () => {
-    demo = false; clearTimeout(timer);
-    out.setAttribute("aria-live", "polite");
-    show(input.value, false);
-    gloss.textContent = " ";
-  });
-  input.addEventListener("blur", () => {
-    if (input.value || reduce) return;
-    out.removeAttribute("aria-live");
-    demo = true; w = 0; n = 0; phase = "type";
-    show("", false);
-    timer = setTimeout(tick, 900);
-  });
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+    function tick() {
+      clearTimeout(timer);
+      if (!demo) return;
+      if (!visible || document.hidden) { timer = setTimeout(tick, 600); return; }
+      const [word, meaning] = WORDS[w];
+      if (phase === "type") {
+        n++;
+        show(word.slice(0, n), true);
+        gloss.textContent = n === word.length ? "= " + meaning : " ";
+        if (n === word.length) { phase = "hold"; timer = setTimeout(tick, 1700); }
+        else timer = setTimeout(tick, 150 + Math.random() * 70);
+      } else if (phase === "hold") {
+        phase = "erase"; tick();
+      } else {
+        n--;
+        show(word.slice(0, n), false);
+        gloss.textContent = " ";
+        if (n === 0) { phase = "type"; w = (w + 1) % WORDS.length; timer = setTimeout(tick, 380); }
+        else timer = setTimeout(tick, 45);
+      }
+    }
+
+    if (reduce) { show("namma", false); gloss.textContent = "= our"; }
+    else { show("", false); timer = setTimeout(tick, 1100); }
+
+    input.addEventListener("input", () => {
+      demo = false; clearTimeout(timer);
+      out.setAttribute("aria-live", "polite");
+      show(input.value, false);
+      gloss.textContent = " ";
+    });
+    input.addEventListener("blur", () => {
+      if (input.value || reduce) return;
+      out.removeAttribute("aria-live");
+      demo = true; w = 0; n = 0; phase = "type";
+      show("", false);
+      timer = setTimeout(tick, 900);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+    }
   }
 
   /* ---------- Scroll reveals and the header line ---------- */

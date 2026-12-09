@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namma Keyboard: free Kannada typing for every Windows program</title>
+<meta name="description" content="Type Kannada in every Windows program, the Baraha or Nudi way. Unicode or old BRH and Nudi fonts. Windows 7 to 11. Free for everyone.">
+<meta name="theme-color" content="#1b1726">
+<link rel="icon" href="assets/namma-keyboard.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wdth,wght@75..125,300..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="kb-page">
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#main"><img src="assets/namma-keyboard.png" alt="" width="30" height="30"><span>Namma Keyboard</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features" data-t="kb.nav.features">What it does</a>
+      <a href="#start" data-t="kb.nav.start">Get started</a>
+      <a href="#faq" data-t="nav.faq">Questions</a>
+      <a href="index.html" data-t="kb.nav.office">Namma Office</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / ಭಾಷೆ">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+    </div>
+    <a class="btn primary small dl" href="https://github.com/HarshaVardhan3002/namma-office-downloads/releases/download/keyboard-v1.0.0/NammaKeyboard-Setup.exe" data-t="nav.download">Download</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kb-free rise" style="--i:0" data-t="kb.free">Free for everyone</p>
+        <h1 class="rise" style="--i:0" data-t="kb.hero.title">Type <span class="hl" lang="kn">ಕನ್ನಡ</span> in every Windows program.</h1>
+        <p class="lead rise" style="--i:1" data-t="kb.hero.lead">Namma Keyboard types Kannada the Baraha or Nudi way in Word, Excel, Notepad, your browser and the rest. Each word appears as you type and is written in place, so fast typing never jumbles the letters.</p>
+        <div class="actions rise" style="--i:2">
+          <a class="btn primary big" href="https://github.com/HarshaVardhan3002/namma-office-downloads/releases/download/keyboard-v1.0.0/NammaKeyboard-Setup.exe">
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v9m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-t="kb.hero.cta">Download Namma Keyboard</span>
+          </a>
+          <a class="btn ghost big" href="#start" data-t="kb.hero.how">How it works</a>
+        </div>
+        <p class="fine rise" style="--i:3" data-t="kb.hero.fine">Version 1.0.0 · Windows 7, 8, 10 and 11, 32-bit and 64-bit · 7 MB</p>
+      </div>
+
+      <figure class="kb-demo rise" style="--i:2" id="kbdemo" role="img" aria-label="A word typed in English letters turns into Kannada inside a document, underlined while it is being typed" data-ta="kb.demo.label">
+        <div class="kb-doc">
+          <div class="kb-doc-bar"><span>Notice.txt</span><span class="win-dots"><i></i><i></i><i></i></span></div>
+          <div class="kb-page-body">
+            <p class="kb-line" lang="kn"><span id="kbdone"></span><span class="kb-word" id="kbword"></span><span class="kb-caret"></span></p>
+            <div class="kb-keys" id="kbkeys" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="kb-taskbar" aria-hidden="true">
+          <span class="kb-start"></span>
+          <span class="kb-tray">
+            <span class="kb-mode" id="kbmode" data-on="false"><b class="m-en">A</b><b class="m-kn" lang="kn">ಕ</b></span>
+            <span class="kb-clock">10:42</span>
+          </span>
+        </div>
+        <figcaption class="kb-cap" id="kbcap" data-t="kb.demo.cap">The ಕ / A button next to the clock shows when Kannada is on. F11 switches.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band mist" id="features">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 data-t="kb.f.title">Everything Baraha and Nudi users expect</h2>
+        <p class="sub" data-t="kb.f.sub">The same keys you know, made to work smoothly in today's Windows.</p>
+      </div>
+      <div class="kb-grid">
+        <article class="kb-card rv" style="--d:0">
+          <h3 data-t="kb.f.1.t">Baraha, Nudi and Inscript</h3>
+          <p data-t="kb.f.1">Baraha phonetic (namaskAra → ನಮಸ್ಕಾರ), the Nudi KGP layout and Inscript. Change any key, or make your own layout.</p>
+        </article>
+        <article class="kb-card rv" style="--d:1">
+          <h3 data-t="kb.f.2.t">Unicode and the old fonts</h3>
+          <p data-t="kb.f.2">Writes Unicode Kannada for every modern font, or the codes of the old BRH and Nudi fonts for documents still made in them. Set to Automatic, it picks by the font in programs that say which font is in use.</p>
+        </article>
+        <article class="kb-card rv" style="--d:2">
+          <h3 data-t="kb.f.3.t">Typed in place</h3>
+          <p data-t="kb.f.3">The word you are typing is underlined and is written when you press Space. Nothing is sent as extra keys or Backspaces, so letters don't get mixed up when you type fast.</p>
+        </article>
+        <article class="kb-card rv" style="--d:3">
+          <h3 data-t="kb.f.4.t">One click to switch</h3>
+          <p data-t="kb.f.4">F11, or the ಕ / A button next to the clock. Right-click the button to change the layout, the output and Kannada digits.</p>
+        </article>
+        <article class="kb-card rv" style="--d:4">
+          <h3 data-t="kb.f.5.t">Key chart and converter</h3>
+          <p data-t="kb.f.5">See every key at a glance. Turn old BRH or Nudi text into Unicode, and Unicode back into the old codes.</p>
+        </article>
+        <article class="kb-card rv" style="--d:5">
+          <h3 data-t="kb.f.6.t">Private and light</h3>
+          <p data-t="kb.f.6">Never uses the internet, never records what you type. Runs on old computers with Windows 7, and in 32-bit and 64-bit programs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="start">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 data-t="kb.s.title">Start in a minute</h2>
+        <p class="sub" data-t="kb.s.sub">No account and no registration.</p>
+      </div>
+      <ol class="steps">
+        <li class="step rv" style="--d:0"><h3 data-t="kb.s.1.t">Install</h3><p data-t="kb.s.1">Run the setup and press <b>Install</b>. Windows asks for permission: press <b>Yes</b>.</p></li>
+        <li class="step rv" style="--d:1"><h3 data-t="kb.s.2.t">Pick Kannada</h3><p data-t="kb.s.2">Press <kbd class="cap light">Win</kbd> + <kbd class="cap light">Space</kbd> and choose <b>Namma Keyboard</b> under Kannada. On Windows 7, click the language button on the taskbar.</p></li>
+        <li class="step rv" style="--d:2"><h3 data-t="kb.s.3.t">Type</h3><p data-t="kb.s.3">Type in English letters and get Kannada. <kbd class="cap light">F11</kbd> switches between Kannada and English.</p></li>
+      </ol>
+      <div class="kb-office rv">
+        <img src="assets/namma-office.svg" alt="" width="44" height="44">
+        <p data-t="kb.office">Using <a href="index.html">Namma Office</a>? Its programs already have the same typing built in, and pick the old-font codes by themselves from the document's font. Your layout and settings are shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mist" id="faq">
+    <div class="wrap narrow">
+      <h2 class="rv" data-t="faq.title">Questions</h2>
+      <div class="faq rv">
+        <details><summary data-t="faq.1.q">Windows says "Windows protected your PC". Is it safe?</summary><p data-t="faq.1.a">Yes. Windows shows this for new programs it has not seen many times yet. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
+        <details><summary data-t="kb.q.1.q">Is it really free?</summary><p data-t="kb.q.1.a">Yes, for homes, schools, offices and everyone else, on as many computers as you like. No trial, no advertising.</p></details>
+        <details><summary data-t="kb.q.2.q">I already have Baraha or Nudi.</summary><p data-t="kb.q.2.a">You can keep them installed. Use one typing tool at a time: if two are on together, both try to type every key.</p></details>
+        <details><summary data-t="kb.q.3.q">My documents use the old BRH or Nudi fonts.</summary><p data-t="kb.q.3.a">Choose <b>Old Baraha / Nudi font codes</b> from the ಕ button's menu while you work in those documents, or leave it on <b>Automatic</b> in programs that tell which font is in use. The <b>Convert text</b> page turns old text into Unicode.</p></details>
+        <details><summary data-t="kb.q.4.q">How do I remove it?</summary><p data-t="kb.q.4.a">Windows Settings › Apps › Installed apps › Namma Keyboard › Uninstall. On Windows 7: Control Panel › Programs and Features.</p></details>
+        <details><summary data-t="kb.q.5.q">Something is not working.</summary><p data-t="kb.q.5.a">Write to <a href="mailto:nammaoffice.ka@gmail.com?subject=Namma%20Keyboard">nammaoffice.ka@gmail.com</a> with your Windows version and the program you were typing in. We answer every email ourselves.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span class="made"><i aria-hidden="true"></i><span data-t="foot.made">Made in Karnataka</span></span>
+    <span>© 2026 Namma Office · <a href="index.html" data-t="kb.foot.office">Namma Office programs</a></span>
+    <span class="oss" data-t="kb.foot.free">Namma Keyboard is free to use and share. Please don't sell it or change it.</span>
+  </div>
+</footer>
+
+<script src="keyboard.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
